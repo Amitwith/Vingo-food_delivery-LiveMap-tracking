@@ -6,7 +6,8 @@ const cookie = require("cookie-parser");
 const signUp = async (req, res) => {
   try {
     const { fullName, email, password, mobile, role } = req.body;
-    const user = await userModel.findOne({ email });
+
+    let user = await userModel.findOne({ email });
     if (user) {
       return res.status(400).json({ message: "User Already Exist" });
     }
@@ -21,7 +22,7 @@ const signUp = async (req, res) => {
 
     const hashedPassword = await bcryptjs.hash(password, 10);
 
-    const User = userModel.create({
+    user = await userModel.create({
       fullName,
       email,
       password: hashedPassword,
@@ -29,7 +30,7 @@ const signUp = async (req, res) => {
       role,
     });
 
-    const token = await genToken(User._id);
+    const token = await genToken(user._id);
 
     res.cookie("token", token, {
       secure: false,
@@ -40,9 +41,10 @@ const signUp = async (req, res) => {
 
     return res.status(201).json({
       message: "User Created Successfully",
-      User,
+      user,
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({ message: `SingUp Error ${error}` });
   }
 };
@@ -50,9 +52,12 @@ const signUp = async (req, res) => {
 // SignIN
 
 const signIn = async (req, res) => {
+  console.log("step-1");
   try {
     const { email, password } = req.body;
-    const user = await userModel.findOne({ email });
+
+    let user = await userModel.findOne({ email });
+    console.log(user);
     if (!user) {
       return res.status(400).json({ message: "User does not Exist" });
     }
@@ -63,7 +68,7 @@ const signIn = async (req, res) => {
       return res.status(400).json({ message: "incorrect Password" });
     }
 
-    const token = await genToken(User._id);
+    const token = await genToken(user._id);
 
     res.cookie("token", token, {
       secure: false,

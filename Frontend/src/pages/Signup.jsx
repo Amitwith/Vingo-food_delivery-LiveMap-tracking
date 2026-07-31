@@ -1,13 +1,41 @@
 import React, { useState } from "react";
 import { FaRegEye } from "react-icons/fa";
 import { FaRegEyeSlash } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+import { useNavigate } from "react-router-dom";
+import { serverUrl } from "../App";
+import axios from "axios";
+
 function Signup() {
   const primaryColor = "#ff4d2d";
   const hoverColor = "#e64234";
   const bgColor = "#fff9f6";
   const borderColor = "#ddd";
   const [showPassword, setShowPassword] = useState(false);
-  const [user, setUser] = useState("user");
+  const [role, setRole] = useState("user");
+  const navigate = useNavigate();
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [password, setPassword] = useState("");
+  const handelSignUp = async () => {
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/signup`,
+        {
+          fullName,
+          email,
+          mobile,
+          password,
+          role,
+        },
+        { withCredentials: true },
+      );
+      console.log(result);
+    } catch (error) {
+      console.log("SignUp : ", error);
+    }
+  };
   return (
     <div
       className="min-h-screen w-full flex items-center justify-center p-4"
@@ -39,6 +67,8 @@ function Signup() {
             className="w-full border rounded-lg px-3 py-2 focus:outline-none "
             placeholder="Enter Full Name"
             style={{ border: `1px solid ${borderColor}` }}
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
           />
         </div>
         {/* Email */}
@@ -54,6 +84,8 @@ function Signup() {
             className="w-full border rounded-lg px-3 py-2 focus:outline-none "
             placeholder="Enter Email"
             style={{ border: `1px solid ${borderColor}` }}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
         {/* Mobile */}
@@ -70,6 +102,8 @@ function Signup() {
             className="w-full border rounded-lg px-3 py-2 focus:outline-none "
             placeholder="Enter Mobile No."
             style={{ border: `1px solid ${borderColor}` }}
+            value={mobile}
+            onChange={(e) => setMobile(e.target.value)}
           />
         </div>
 
@@ -88,6 +122,8 @@ function Signup() {
               className="w-full border rounded-lg px-3 py-2 focus:outline-none "
               placeholder="Enter Password"
               style={{ border: `1px solid ${borderColor}` }}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
             <button
               className="absolute right-3 top-[15px] text-gray-500 cursor-pointer"
@@ -107,9 +143,9 @@ function Signup() {
               <button
                 key={r}
                 className="flex-1 border cursor-pointer rounded-lg px-3 py-2 text-center font-medium transition-colors"
-                onClick={() => setUser(r)}
+                onClick={() => setRole(r)}
                 style={
-                  user == r
+                  role == r
                     ? { backgroundColor: primaryColor, color: "white" }
                     : {
                         border: `1px solid ${primaryColor}`,
@@ -122,6 +158,26 @@ function Signup() {
             ))}
           </div>
         </div>
+        {/* Button */}
+        <button
+          className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
+          onClick={handelSignUp}
+        >
+          Sign Up
+        </button>
+        {/* Google Sign up button */}
+
+        <button className="w-full mt-4 flex items-center justify-center gap-2 border-[1px] rounded-lg px-4 py-2 transistion duration-200 cursor-pointer border-gray-400 hover:bg-gray-200">
+          <FcGoogle size={20} />
+          <span>Sign Up with Google</span>
+        </button>
+        <p
+          className="text-center mt-2 cursor-pointer"
+          onClick={() => navigate("/signin")}
+        >
+          Already have an account ?{" "}
+          <span className="text-[#ff4d2d] cursor-pointer">Sign in</span>
+        </p>
       </div>
     </div>
   );

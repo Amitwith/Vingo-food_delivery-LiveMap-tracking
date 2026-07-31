@@ -1,7 +1,7 @@
 const cookieParser = require("cookie-parser");
 const express = require("express");
 const cors = require("cors");
-const authRouter = require("../../../airbnbClone/backend/src/routes/auth.route");
+const authRouter = require("../src/router/auth.router");
 
 const app = express();
 app.use(
