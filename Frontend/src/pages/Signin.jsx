@@ -25,6 +25,7 @@ function Signin() {
         },
         { withCredentials: true },
       );
+      navigate("/");
       console.log(result);
     } catch (error) {
       console.log("SignUp : ", error);

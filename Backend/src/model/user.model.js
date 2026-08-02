@@ -23,7 +23,18 @@ const userSchema = new mongoose.Schema(
       emum: ["user", "owner", "deliveryBoy"],
       required: true,
     },
+    resetOTP: {
+      type: String,
+    },
+    verifyOTP: {
+      type: Boolean,
+      default: false,
+    },
+    expireOTP: {
+      type: Date,
+    },
   },
+
   { timestamps: true },
 );
 

@@ -1,13 +1,59 @@
 import React, { useState } from "react";
 import { IoIosArrowRoundBack } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
+import { serverUrl } from "../App";
+import axios from "axios";
 function Passwordforgot() {
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
-  const [OTP, setOTP] = useState("");
-  const [changePassword, setChangePassword] = useState("");
+  const [otp, setOTP] = useState("");
+  const [newPassword, setChangePassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const navigate = useNavigate();
+  const handelSendOTP = async () => {
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/send-otp`,
+        { email },
+        { withCredentials: true },
+      );
+      setStep(2);
+      console.log(result);
+    } catch (error) {
+      console.log("hendel send otp error :", error);
+    }
+  };
+  const handelVerifyOTP = async () => {
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/verify-otp`,
+        { email, otp },
+        { withCredentials: true },
+      );
+      setStep(3);
+      console.log(result);
+    } catch (error) {
+      console.log("hendel verify otp error :", error);
+    }
+  };
+
+  const handelChangedPassword = async () => {
+    if (newPassword != confirmPassword) {
+      return null;
+    }
+    try {
+      const result = await axios.post(
+        `${serverUrl}/api/auth/reset-password`,
+        { email, newPassword },
+        { withCredentials: true },
+      );
+      console.log(result);
+      navigate("/signin");
+    } catch (error) {
+      console.log("hendel new pasword error :", error);
+    }
+  };
+
   return (
     <div className="flex w-full items-center justify-center bg-[#fff9f6] min-h-screen p-4">
       <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-8">
@@ -41,6 +87,7 @@ function Passwordforgot() {
             </div>
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
+              onClick={handelSendOTP}
             >
               Send OTP
             </button>
@@ -60,12 +107,13 @@ function Passwordforgot() {
                 type="email"
                 className="w-full border-[1px] border-gray-200 rounded-lg px-3 py-2 focus:outline-none "
                 placeholder="Enter OTP"
-                value={OTP}
+                value={otp}
                 onChange={(e) => setOTP(e.target.value)}
               />
             </div>
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
+              onClick={handelVerifyOTP}
             >
               Verify OTP
             </button>
@@ -85,7 +133,7 @@ function Passwordforgot() {
                 type="password"
                 className="w-full border-[1px] border-gray-200 rounded-lg px-3 py-2 focus:outline-none "
                 placeholder="Enter New Password"
-                value={changePassword}
+                value={newPassword}
                 onChange={(e) => setChangePassword(e.target.value)}
               />
             </div>
@@ -107,6 +155,7 @@ function Passwordforgot() {
 
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
+              onClick={handelChangedPassword}
             >
               Reset
             </button>

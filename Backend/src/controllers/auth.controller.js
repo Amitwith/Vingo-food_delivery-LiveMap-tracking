@@ -2,6 +2,7 @@ const userModel = require("../model/user.model");
 const bcryptjs = require("bcryptjs");
 const genToken = require("../config/token");
 const cookie = require("cookie-parser");
+const sendMail = require("../config/mailer");
 
 const signUp = async (req, res) => {
   try {
@@ -73,11 +74,11 @@ const signIn = async (req, res) => {
     res.cookie("token", token, {
       secure: false,
       sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 1000,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
       httpOnly: true,
     });
 
-    return res.status(201).json({
+    return res.status(200).json({
       message: "User Fetch successfully",
       user,
     });
@@ -96,4 +97,64 @@ const logOut = async (req, res) => {
   }
 };
 
-module.exports = { signUp, signIn, logOut };
+const sendOTP = async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await userModel.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ message: "User does not Exist" });
+    }
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+
+    user.resetOTP = otp;
+    user.expireOTP = new Date(Date.now() + 5 * 60 * 1000);
+    await user.save();
+    await sendMail(email, otp);
+    return res.status(200).json({ message: "OTP send Successfully" });
+  } catch (error) {
+    return res.status(500).json({ message: `sendOtp ${error}` });
+  }
+};
+
+const isverifyOTP = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+    const user = await userModel.findOne({ email });
+    if (!user || user.resetOTP != otp || user.expireOTP < Date.now()) {
+      return res.status(400).json({ message: `invalid user/expire OTP` });
+    }
+    user.resetOTP = undefined;
+    user.verifyOTP = true;
+    user.expireOTP = undefined;
+    await user.save();
+    return res.status(200).json({ message: "OTP verify Successfully" });
+  } catch (error) {
+    return res.status(400).json({ message: `Verify OTP Error : ${error}` });
+  }
+};
+
+const resetPassword = async (req, res) => {
+  try {
+    const { email, newPassword } = req.body;
+    const user = await userModel.findOne({ email });
+    if (!user || !user.verifyOTP) {
+      return res.status(400).json({ message: "OTP verification is required" });
+    }
+    const hashnewPassword = await bcryptjs.hash(newPassword, 10);
+    user.password = hashnewPassword;
+    user.verifyOTP = false;
+    await user.save();
+    return res.status(200).json({ message: "Password Changed Successfully" });
+  } catch (error) {
+    return res.status(400).json({ message: `Reset Password Error : ${error}` });
+  }
+};
+
+module.exports = {
+  signUp,
+  signIn,
+  logOut,
+  sendOTP,
+  isverifyOTP,
+  resetPassword,
+};
