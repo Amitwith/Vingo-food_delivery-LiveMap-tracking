@@ -94,6 +94,7 @@ function Signup() {
             style={{ border: `1px solid ${borderColor}` }}
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
+            required
           />
         </div>
         {/* Email */}
@@ -111,6 +112,7 @@ function Signup() {
             style={{ border: `1px solid ${borderColor}` }}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
           />
         </div>
         {/* Mobile */}
@@ -129,6 +131,7 @@ function Signup() {
             style={{ border: `1px solid ${borderColor}` }}
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
+            required
           />
         </div>
 
@@ -149,6 +152,7 @@ function Signup() {
               style={{ border: `1px solid ${borderColor}` }}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
             <button
               className="absolute right-3 top-[15px] text-gray-500 cursor-pointer"

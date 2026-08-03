@@ -84,6 +84,7 @@ function Signin() {
             style={{ border: `1px solid ${borderColor}` }}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
           />
         </div>
 
@@ -104,6 +105,7 @@ function Signin() {
               style={{ border: `1px solid ${borderColor}` }}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
             <button
               className="absolute right-3 top-[15px] text-gray-500 cursor-pointer"

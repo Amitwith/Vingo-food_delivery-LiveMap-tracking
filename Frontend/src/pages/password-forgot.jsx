@@ -83,6 +83,7 @@ function Passwordforgot() {
                 placeholder="Enter Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
               />
             </div>
             <button
@@ -109,6 +110,7 @@ function Passwordforgot() {
                 placeholder="Enter OTP"
                 value={otp}
                 onChange={(e) => setOTP(e.target.value)}
+                required
               />
             </div>
             <button
@@ -135,6 +137,7 @@ function Passwordforgot() {
                 placeholder="Enter New Password"
                 value={newPassword}
                 onChange={(e) => setChangePassword(e.target.value)}
+                required
               />
             </div>
             <div className="mb-6">
@@ -150,6 +153,7 @@ function Passwordforgot() {
                 placeholder="Confirm Password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
+                required
               />
             </div>
 
