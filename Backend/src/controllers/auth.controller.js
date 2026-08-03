@@ -150,6 +150,37 @@ const resetPassword = async (req, res) => {
   }
 };
 
+const googleAuth = async (req, res) => {
+  try {
+    const { fullName, email, mobile, role } = req.body;
+    let user = await userModel.findOne({ email });
+
+    if (!user) {
+      user = await userModel.create({
+        fullName,
+        email,
+        mobile,
+        role,
+      });
+      const token = await genToken(user._id);
+
+      res.cookie("token", token, {
+        secure: false,
+        sameSite: "strict",
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
+      });
+
+      return res.status(201).json({
+        message: "User created successfully",
+        user,
+      });
+    }
+  } catch (error) {
+    return res.status(500).json({ message: `Google Auth error :  ${error}` });
+  }
+};
+
 module.exports = {
   signUp,
   signIn,
@@ -157,4 +188,5 @@ module.exports = {
   sendOTP,
   isverifyOTP,
   resetPassword,
+  googleAuth,
 };
