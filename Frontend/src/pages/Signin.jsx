@@ -5,6 +5,8 @@ import { FcGoogle } from "react-icons/fc";
 import { useNavigate } from "react-router-dom";
 import { serverUrl } from "../App";
 import axios from "axios";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../../firebase";
 
 function Signin() {
   const primaryColor = "#ff4d2d";
@@ -31,6 +33,23 @@ function Signin() {
       console.log("SignUp : ", error);
     }
   };
+  const handelGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+    try {
+      const { data } = await axios.post(
+        `${serverUrl}/api/auth/google-auth`,
+        {
+          email: result.user.email,
+        },
+        { withCredentials: true },
+      );
+      console.log(data);
+    } catch (error) {
+      console.log("handelGoogle:", error);
+    }
+  };
+
   return (
     <div
       className="min-h-screen w-full flex items-center justify-center p-4"
@@ -110,7 +129,10 @@ function Signin() {
         </button>
         {/* Google Sign in button */}
 
-        <button className="w-full mt-4 flex items-center justify-center gap-2 border-[1px] rounded-lg px-4 py-2 transistion duration-200 cursor-pointer border-gray-400 hover:bg-gray-200">
+        <button
+          className="w-full mt-4 flex items-center justify-center gap-2 border-[1px] rounded-lg px-4 py-2 transistion duration-200 cursor-pointer border-gray-400 hover:bg-gray-200"
+          onClick={handelGoogle}
+        >
           <FcGoogle size={20} />
           <span>Sign In with Google</span>
         </button>
