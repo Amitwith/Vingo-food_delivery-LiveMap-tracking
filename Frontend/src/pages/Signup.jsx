@@ -20,6 +20,7 @@ function Signup() {
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
   const handelSignUp = async () => {
     try {
       const result = await axios.post(
@@ -34,14 +35,15 @@ function Signup() {
         { withCredentials: true },
       );
       console.log(result);
+      setErr("");
     } catch (error) {
-      console.log("SignUp : ", error);
+      setErr(error?.response?.data?.message);
     }
   };
 
   const handelGoogle = async () => {
     if (!mobile) {
-      return alert("Mobile no is required");
+      return setErr("Mobile no is required");
     }
     const provider = new GoogleAuthProvider();
     const result = await signInWithPopup(auth, provider);
@@ -56,9 +58,10 @@ function Signup() {
         },
         { withCredentials: true },
       );
+      setErr("");
       console.log(data);
     } catch (error) {
-      console.log("handelGoogle:", error);
+      setErr(error?.response?.data?.message);
     }
   };
   return (
@@ -194,6 +197,8 @@ function Signup() {
         >
           Sign Up
         </button>
+
+        <p className="text-red-500 text-center">{err}</p>
         {/* Google Sign up button */}
 
         <button

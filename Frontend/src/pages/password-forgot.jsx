@@ -10,6 +10,7 @@ function Passwordforgot() {
   const [newPassword, setChangePassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const navigate = useNavigate();
+  const [err, setErr] = useState("");
   const handelSendOTP = async () => {
     try {
       const result = await axios.post(
@@ -18,9 +19,10 @@ function Passwordforgot() {
         { withCredentials: true },
       );
       setStep(2);
+      setErr("");
       console.log(result);
     } catch (error) {
-      console.log("hendel send otp error :", error);
+      setErr(error?.response?.data?.message);
     }
   };
   const handelVerifyOTP = async () => {
@@ -31,9 +33,10 @@ function Passwordforgot() {
         { withCredentials: true },
       );
       setStep(3);
+      setErr("");
       console.log(result);
     } catch (error) {
-      console.log("hendel verify otp error :", error);
+      setErr(error?.response?.data?.message);
     }
   };
 
@@ -49,8 +52,9 @@ function Passwordforgot() {
       );
       console.log(result);
       navigate("/signin");
+      setErr("");
     } catch (error) {
-      console.log("hendel new pasword error :", error);
+      setErr(error.response.data.message);
     }
   };
 
@@ -92,6 +96,7 @@ function Passwordforgot() {
             >
               Send OTP
             </button>
+            <p className="text-red-500 text-center">{err}</p>
           </div>
         )}
 
@@ -119,6 +124,7 @@ function Passwordforgot() {
             >
               Verify OTP
             </button>
+            <p className="text-red-500 text-center">{err}</p>
           </div>
         )}
 
@@ -156,7 +162,7 @@ function Passwordforgot() {
                 required
               />
             </div>
-
+            <p className="text-red-500 text-center">{err}</p>
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
               onClick={handelChangedPassword}

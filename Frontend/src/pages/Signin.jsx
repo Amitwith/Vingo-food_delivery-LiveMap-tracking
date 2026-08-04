@@ -17,6 +17,7 @@ function Signin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
   const handelSignIn = async () => {
     try {
       const result = await axios.post(
@@ -27,10 +28,12 @@ function Signin() {
         },
         { withCredentials: true },
       );
+
       navigate("/");
       console.log(result);
+      setErr("");
     } catch (error) {
-      console.log("SignUp : ", error);
+      setErr(error?.response?.data?.message);
     }
   };
   const handelGoogle = async () => {
@@ -44,9 +47,10 @@ function Signin() {
         },
         { withCredentials: true },
       );
+      setErr("");
       console.log(data);
     } catch (error) {
-      console.log("handelGoogle:", error);
+      setErr(error?.response?.data?.message);
     }
   };
 
@@ -129,6 +133,7 @@ function Signin() {
         >
           Sign In
         </button>
+        <p className="text-red-500 text-center">{err}</p>
         {/* Google Sign in button */}
 
         <button
@@ -138,6 +143,7 @@ function Signin() {
           <FcGoogle size={20} />
           <span>Sign In with Google</span>
         </button>
+
         <p
           className="text-center mt-2 cursor-pointer"
           onClick={() => navigate("/signup")}
