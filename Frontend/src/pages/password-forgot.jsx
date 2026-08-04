@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { IoIosArrowRoundBack } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import { serverUrl } from "../App";
+import { ClipLoader } from "react-spinners";
 import axios from "axios";
 function Passwordforgot() {
   const [step, setStep] = useState(1);
@@ -11,7 +12,10 @@ function Passwordforgot() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const navigate = useNavigate();
   const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handelSendOTP = async () => {
+    setLoading(true);
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/send-otp`,
@@ -21,11 +25,14 @@ function Passwordforgot() {
       setStep(2);
       setErr("");
       console.log(result);
+      setLoading(false);
     } catch (error) {
       setErr(error?.response?.data?.message);
+      setLoading(false);
     }
   };
   const handelVerifyOTP = async () => {
+    setLoading(true);
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/verify-otp`,
@@ -35,12 +42,15 @@ function Passwordforgot() {
       setStep(3);
       setErr("");
       console.log(result);
+      setLoading(false);
     } catch (error) {
       setErr(error?.response?.data?.message);
+      setLoading(false);
     }
   };
 
   const handelChangedPassword = async () => {
+    setLoading(true);
     if (newPassword != confirmPassword) {
       return null;
     }
@@ -53,8 +63,10 @@ function Passwordforgot() {
       console.log(result);
       navigate("/signin");
       setErr("");
+      setLoading(false);
     } catch (error) {
       setErr(error.response.data.message);
+      setLoading(false);
     }
   };
 
@@ -93,8 +105,9 @@ function Passwordforgot() {
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
               onClick={handelSendOTP}
+              disabled={loading}
             >
-              Send OTP
+              {loading ? <ClipLoader size={20} /> : "Send OTP"}
             </button>
             <p className="text-red-500 text-center">{err}</p>
           </div>
@@ -121,8 +134,9 @@ function Passwordforgot() {
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
               onClick={handelVerifyOTP}
+              disabled={loading}
             >
-              Verify OTP
+              {loading ? <ClipLoader size={20} /> : "Verify"}
             </button>
             <p className="text-red-500 text-center">{err}</p>
           </div>
@@ -166,8 +180,9 @@ function Passwordforgot() {
             <button
               className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
               onClick={handelChangedPassword}
+              disabled={loading}
             >
-              Reset
+              {loading ? <ClipLoader size={20} /> : "Reset"}
             </button>
           </div>
         )}

@@ -7,6 +7,7 @@ import { serverUrl } from "../App";
 import axios from "axios";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebase";
+import { ClipLoader } from "react-spinners";
 
 function Signin() {
   const primaryColor = "#ff4d2d";
@@ -18,7 +19,9 @@ function Signin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(false);
   const handelSignIn = async () => {
+    setLoading(true);
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/signin`,
@@ -32,8 +35,10 @@ function Signin() {
       navigate("/");
       console.log(result);
       setErr("");
+      setLoading(false);
     } catch (error) {
       setErr(error?.response?.data?.message);
+      setLoading(false);
     }
   };
   const handelGoogle = async () => {
@@ -130,8 +135,9 @@ function Signin() {
         <button
           className={`w-full font-semibold py-2 rounded-lg transistion duration-200 bg-[#ff4d2d] text-[#ffff] hover:bg-[#e64234] cursor-pointer`}
           onClick={handelSignIn}
+          disabled={loading}
         >
-          Sign In
+          {loading ? <ClipLoader size={20} /> : "Sign In"}
         </button>
         <p className="text-red-500 text-center">{err}</p>
         {/* Google Sign in button */}
