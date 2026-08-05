@@ -8,6 +8,8 @@ import axios from "axios";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebase";
 import { ClipLoader } from "react-spinners";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 function Signup() {
   const primaryColor = "#ff4d2d";
@@ -23,6 +25,7 @@ function Signup() {
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
   const handelSignUp = async () => {
     setLoading(true);
 
@@ -38,9 +41,10 @@ function Signup() {
         },
         { withCredentials: true },
       );
-      console.log(result);
+      // console.log(result);
       setErr("");
       setLoading(false);
+      dispatch(setUserData(result.data));
     } catch (error) {
       setErr(error?.response?.data?.message);
       setLoading(false);
@@ -65,7 +69,7 @@ function Signup() {
         { withCredentials: true },
       );
       setErr("");
-      console.log(data);
+      dispatch(setUserData(data));
     } catch (error) {
       setErr(error?.response?.data?.message);
     }

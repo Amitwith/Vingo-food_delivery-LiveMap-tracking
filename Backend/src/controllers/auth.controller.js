@@ -53,12 +53,11 @@ const signUp = async (req, res) => {
 // SignIN
 
 const signIn = async (req, res) => {
-  console.log("step-1");
   try {
     const { email, password } = req.body;
 
     let user = await userModel.findOne({ email });
-    console.log(user);
+
     if (!user) {
       return res.status(400).json({ message: "User does not Exist" });
     }
@@ -70,13 +69,14 @@ const signIn = async (req, res) => {
     }
 
     const token = await genToken(user._id);
-
+    console.log("token", token);
     res.cookie("token", token, {
       secure: false,
-      sameSite: "strict",
+      sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
       httpOnly: true,
     });
+    console.log("my token", req.cookies.token);
 
     return res.status(200).json({
       message: "User Fetch successfully",
