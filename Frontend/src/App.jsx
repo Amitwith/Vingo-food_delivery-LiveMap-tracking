@@ -11,22 +11,30 @@ export const serverUrl = "http://localhost:3000";
 
 function App() {
   useGetUser();
-  const userData = useSelector((state) => state.user);
+  const userData = useSelector((state) => state.user.userData);
+  console.log("App Render");
+
+  console.log("App userData =", userData);
+  console.log("Boolean =", !!userData);
   return (
     <Routes>
       <Route
         path="/signup"
-        element={!userData ? <Signup /> : <Navigate to={"/"} />}
+        element={!userData ? <Signup /> : <Navigate to="/" />}
       />
       <Route
         path="/signin"
-        element={!userData ? <Signin /> : <Navigate to={"/"} />}
+        element={!userData ? <Signin /> : <Navigate to="/" />}
       />
       <Route
         path="/password-forgot"
-        element={!userData ? <Passwordforgot /> : <Navigate to={"/"} />}
+        element={!userData ? <Passwordforgot /> : <Navigate to="/" />}
       />
-      <Route path="/" element={<Home />} />
+
+      <Route
+        path="/"
+        element={userData ? <Home /> : <Navigate to="/signin" />}
+      />
     </Routes>
   );
 }
