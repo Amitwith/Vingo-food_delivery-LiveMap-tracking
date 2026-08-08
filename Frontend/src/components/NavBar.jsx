@@ -40,7 +40,7 @@ export default function NavBar() {
 
           {/* profile , cart */}
 
-          <div className="flex items-center justify-center gap-1.5 relative">
+          <div className="flex items-center justify-center md:gap-5 gap-1.5 relative">
             {!showSearch ? (
               <IoIosSearch
                 size={25}
@@ -55,17 +55,15 @@ export default function NavBar() {
               />
             )}
 
-            {/* <RxCross2 className="text-[##ff4d2d] font-medium block md:hidden size={25}" /> */}
-
             <div className="relative">
               <IoCartOutline size={25} className="text-[#ff4d2d]" />
               <span className="absolute bottom-[15px] left-[19px]">0</span>
             </div>
-            <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px]">
+            <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px] hidden md:block">
               My Order
             </div>
             <div
-              className="text-white bg-[#ff4d2d] w-8 h-8 rounded-full flex items-center justify-center text-[18px] cursor-pointer"
+              className="text-white bg-[#ff4d2d] w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center text-[18px] cursor-pointer"
               onClick={() => setShowPopUp((pre) => !pre)}
             >
               {userData.user.fullName.slice(0, 1)}
@@ -75,7 +73,7 @@ export default function NavBar() {
           {/* PopUp  */}
 
           {showPopUp && (
-            <div className="w-[150px] bg-white rounded h-[100px] flex items-center flex-col pt-2 gap-1 absolute top-20 right-25 border-[1px] border-gray-400">
+            <div className="md:w-[150px] w-[120px] bg-white rounded h-[100px] flex items-center flex-col pt-2 gap-1 absolute top-20 md:right-25  right-5  border-[1px] border-gray-400">
               <div className="font-bold text-gray-700">
                 {userData.user.fullName}
               </div>
