@@ -10,7 +10,7 @@ function Home() {
   console.log("home", userData.user.role);
 
   return (
-    <div className="w-[100vw] m-h-[100vh] pt-[100px] flex flex-col items-center bg-[#fff9f6]">
+    <div>
       {userData.user.role == "user" && <UserDeshbord />}
       {userData.user.role == "owner" && <OwnerDeshbord />}
       {userData.user.role == "deliveryBoy" && <DeliveryDeshboard />}
