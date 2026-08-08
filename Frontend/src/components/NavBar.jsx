@@ -3,67 +3,112 @@ import { FaLocationDot } from "react-icons/fa6";
 import { IoIosSearch } from "react-icons/io";
 import { IoCartOutline } from "react-icons/io5";
 import { useSelector } from "react-redux";
+import { RxCross2 } from "react-icons/rx";
 
 export default function NavBar() {
   const [showPopUp, setShowPopUp] = useState(false);
+  const [showSearch, setShowShearch] = useState(false);
+
   const userData = useSelector((state) => state.user.userData);
   return (
-    <div className=" w-full h-25 bg-[#fff9f6] flex items-center">
-      <div className="w-[100%] flex items-center justify-between md:justify-around px-5 gap-2 ">
-        {/* logo Name */}
-        <h1 className="text-[##ff4d2d] font-bold text-2xl">Vingo</h1>
+    <>
+      <div className=" w-full h-25 bg-[#fff9f6] flex items-center">
+        <div className="w-[100%] flex items-center justify-between md:justify-around px-5 gap-2 ">
+          {/* logo Name */}
+          <h1 className="text-[##ff4d2d] font-bold text-2xl">Vingo</h1>
 
-        {/* main nav items */}
-        <div className="w-[40%] bg-[#fff9f6]   px-2 py-5 shadow-xl rounded md:flex hidden md:block">
-          {/* location img , name , search */}
-          <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
-            {/* location */}
-            <FaLocationDot size={25} className="text-[##ff4d2d] " />
-            {/* city name */}
-            <div className="text-gray-500 w-15 truncate">Bareilly</div>
-          </div>
-          <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
-            <IoIosSearch size={25} className="text-[##ff4d2d] font-medium" />
-            <input
-              type="text"
-              placeholder="Search delicious food..."
-              className="w-[100%] text-gray-600 font-semibold outline-0"
-            />
-          </div>
-        </div>
+          {/* main nav items */}
+          <div className="w-[40%] bg-[#fff9f6]   px-2 py-5 shadow-xl rounded md:flex hidden md:block">
+            {/* location img , name , search */}
 
-        {/* profile , cart */}
-
-        <div className="flex items-center justify-center gap-4 relative">
-          <div className="relative">
-            <IoCartOutline size={25} className="text-[#ff4d2d]" />
-            <span className="absolute bottom-[15px] left-[19px]">0</span>
-          </div>
-          <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px]">
-            My Order
-          </div>
-          <div
-            className="text-white bg-[#ff4d2d] w-8 h-8 rounded-full flex items-center justify-center text-[18px] cursor-pointer"
-            onClick={() => setShowPopUp((pre) => !pre)}
-          >
-            {userData.user.fullName.slice(0, 1)}
-          </div>
-        </div>
-
-        {/* PopUp  */}
-
-        {showPopUp && (
-          <div className="w-[150px] bg-white rounded h-[100px] flex items-center flex-col pt-2 gap-1 absolute top-20 right-25 border-[1px] border-gray-400">
-            <div className="font-bold text-gray-700">
-              {userData.user.fullName}
+            <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
+              {/* location */}
+              <FaLocationDot size={25} className="text-[##ff4d2d] " />
+              {/* city name */}
+              <div className="text-gray-500 w-15 truncate">Bareilly</div>
             </div>
-            <div className="text-gray-700 font-semibold cursor-pointer">
+
+            <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
+              <IoIosSearch size={25} className="text-[##ff4d2d] font-medium" />
+              <input
+                type="text"
+                placeholder="Search delicious food..."
+                className="w-[100%] text-gray-600 font-semibold outline-0"
+              />
+            </div>
+          </div>
+
+          {/* profile , cart */}
+
+          <div className="flex items-center justify-center gap-1.5 relative">
+            {!showSearch ? (
+              <IoIosSearch
+                size={25}
+                className="text-[##ff4d2d] font-medium block md:hidden"
+                onClick={() => setShowShearch(true)}
+              />
+            ) : (
+              <RxCross2
+                size={25}
+                className="text-[##ff4d2d] font-medium block md:hidden"
+                onClick={() => setShowShearch(false)}
+              />
+            )}
+
+            {/* <RxCross2 className="text-[##ff4d2d] font-medium block md:hidden size={25}" /> */}
+
+            <div className="relative">
+              <IoCartOutline size={25} className="text-[#ff4d2d]" />
+              <span className="absolute bottom-[15px] left-[19px]">0</span>
+            </div>
+            <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px]">
               My Order
             </div>
-            <div className="cursor-pointer">Log in</div>
+            <div
+              className="text-white bg-[#ff4d2d] w-8 h-8 rounded-full flex items-center justify-center text-[18px] cursor-pointer"
+              onClick={() => setShowPopUp((pre) => !pre)}
+            >
+              {userData.user.fullName.slice(0, 1)}
+            </div>
           </div>
-        )}
+
+          {/* PopUp  */}
+
+          {showPopUp && (
+            <div className="w-[150px] bg-white rounded h-[100px] flex items-center flex-col pt-2 gap-1 absolute top-20 right-25 border-[1px] border-gray-400">
+              <div className="font-bold text-gray-700">
+                {userData.user.fullName}
+              </div>
+              <div className="text-gray-700 font-semibold cursor-pointer">
+                My Order
+              </div>
+              <div className="cursor-pointer">Log in</div>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+      {showSearch && (
+        <div className="flex justify-center">
+          <div className="w-[80%]  bg-[#fff9f6]  mx-5 px-3 py-2 shadow-xl rounded flex ">
+            {/* location img , name , search */}
+            <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
+              {/* location */}
+              <FaLocationDot size={25} className="text-[##ff4d2d] " />
+              {/* city name */}
+              <div className="text-gray-500 w-15 truncate">Bareilly</div>
+            </div>
+
+            <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
+              <IoIosSearch size={25} className="text-[##ff4d2d] font-medium" />
+              <input
+                type="text"
+                placeholder="Search delicious food..."
+                className="w-[100%] text-gray-600 font-semibold outline-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
