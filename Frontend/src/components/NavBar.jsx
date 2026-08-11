@@ -10,6 +10,8 @@ export default function NavBar() {
   const [showSearch, setShowShearch] = useState(false);
 
   const userData = useSelector((state) => state.user.userData);
+  const city = useSelector((state) => state.user.city);
+
   return (
     <>
       <div className=" w-full h-25 bg-[#fff9f6] flex items-center">
@@ -25,7 +27,7 @@ export default function NavBar() {
               {/* location */}
               <FaLocationDot size={25} className="text-[##ff4d2d] " />
               {/* city name */}
-              <div className="text-gray-500 w-15 truncate">Bareilly</div>
+              <div className="text-gray-500 w-15 truncate">{city}</div>
             </div>
 
             <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
@@ -80,7 +82,7 @@ export default function NavBar() {
               <div className="text-gray-700 font-semibold cursor-pointer">
                 My Order
               </div>
-              <div className="cursor-pointer">Log in</div>
+              <div className="cursor-pointer">Log Out</div>
             </div>
           )}
         </div>
@@ -93,7 +95,7 @@ export default function NavBar() {
               {/* location */}
               <FaLocationDot size={25} className="text-[##ff4d2d] " />
               {/* city name */}
-              <div className="text-gray-500 w-15 truncate">Bareilly</div>
+              <div className="text-gray-500 w-15 truncate">{city}</div>
             </div>
 
             <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
