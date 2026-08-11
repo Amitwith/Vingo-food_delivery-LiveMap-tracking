@@ -14,10 +14,7 @@ function App() {
   useGetUser();
   useGetCity();
   const userData = useSelector((state) => state.user.userData);
-  console.log("App Render");
 
-  console.log("App userData =", userData);
-  console.log("Boolean =", !!userData);
   return (
     <Routes>
       <Route

@@ -6,8 +6,6 @@ import DeliveryDeshboard from "../components/DeliveryDeshboard";
 
 function Home() {
   const userData = useSelector((state) => state.user.userData);
-  console.log("Home Render");
-  console.log("home", userData.user.role);
 
   return (
     <div>

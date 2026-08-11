@@ -2,11 +2,12 @@ import React from "react";
 import { useEffect } from "react";
 import { serverUrl } from "../App";
 import axios from "axios";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setCity, setUserData } from "../redux/userSlice";
 
 function useGetCity() {
   const dispatch = useDispatch();
+  const userData = useSelector((state) => state.user.userData);
   const apiKey = import.meta.env.VITE_GEO_API_KEY;
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(async (position) => {
