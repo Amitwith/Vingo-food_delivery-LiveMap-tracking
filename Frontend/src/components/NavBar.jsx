@@ -94,7 +94,7 @@ export default function NavBar() {
               <div className="font-bold text-gray-700">
                 {userData.user.fullName}
               </div>
-              <div className="text-gray-700 font-semibold cursor-pointer">
+              <div className="text-gray-700 font-semibold cursor-pointer block md:hidden">
                 My Order
               </div>
               <div className="cursor-pointer" onClick={handelLogOut}>
@@ -105,7 +105,7 @@ export default function NavBar() {
         </div>
       </div>
       {showSearch && (
-        <div className="flex justify-center">
+        <div className="flex justify-center md:hidden">
           <div className="w-[80%]  bg-[#fff9f6]  mx-5 px-3 py-2 shadow-xl rounded flex ">
             {/* location img , name , search */}
             <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
