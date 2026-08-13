@@ -2,16 +2,31 @@ import React, { useState } from "react";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoIosSearch } from "react-icons/io";
 import { IoCartOutline } from "react-icons/io5";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RxCross2 } from "react-icons/rx";
+import axios from "axios";
+import { serverUrl } from "../App";
+import { linkWithCredential } from "firebase/auth";
+import { setUserData } from "../redux/userSlice";
 
 export default function NavBar() {
   const [showPopUp, setShowPopUp] = useState(false);
   const [showSearch, setShowShearch] = useState(false);
+  const dispatch = useDispatch();
 
   const userData = useSelector((state) => state.user.userData);
   const city = useSelector((state) => state.user.city);
-
+  const handelLogOut = async () => {
+    try {
+      const result = await axios.post(`${serverUrl}/api/auth/logout`, {
+        withCredential: true,
+      });
+      dispatch(setUserData(null));
+      console.log(result);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <>
       <div className=" w-full h-25 bg-[#fff9f6] flex items-center">
@@ -82,7 +97,9 @@ export default function NavBar() {
               <div className="text-gray-700 font-semibold cursor-pointer">
                 My Order
               </div>
-              <div className="cursor-pointer">Log Out</div>
+              <div className="cursor-pointer" onClick={handelLogOut}>
+                Log Out
+              </div>
             </div>
           )}
         </div>
