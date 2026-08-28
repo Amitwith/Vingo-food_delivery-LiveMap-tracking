@@ -35,47 +35,56 @@ export default function NavBar() {
           <h1 className="text-[##ff4d2d] font-bold text-2xl">Vingo</h1>
 
           {/* main nav items */}
-          <div className="w-[40%] bg-[#fff9f6]   px-2 py-5 shadow-xl rounded md:flex hidden md:block">
-            {/* location img , name , search */}
 
-            <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
-              {/* location */}
-              <FaLocationDot size={25} className="text-[##ff4d2d] " />
-              {/* city name */}
-              <div className="text-gray-500 w-15 truncate">{city}</div>
-            </div>
+          {userData.role == "user" && (
+            <div className="w-[40%] bg-[#fff9f6]   px-2 py-5 shadow-xl rounded md:flex hidden md:block">
+              {/* location img , name , search */}
 
-            <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
-              <IoIosSearch size={25} className="text-[##ff4d2d] font-medium" />
-              <input
-                type="text"
-                placeholder="Search delicious food..."
-                className="w-[100%] text-gray-600 font-semibold outline-0"
-              />
+              <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
+                {/* location */}
+                <FaLocationDot size={25} className="text-[##ff4d2d] " />
+                {/* city name */}
+                <div className="text-gray-500 w-15 truncate">{city}</div>
+              </div>
+
+              <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
+                <IoIosSearch
+                  size={25}
+                  className="text-[##ff4d2d] font-medium"
+                />
+                <input
+                  type="text"
+                  placeholder="Search delicious food..."
+                  className="w-[100%] text-gray-600 font-semibold outline-0"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* profile , cart */}
 
           <div className="flex items-center justify-center md:gap-5 gap-1.5 relative">
-            {!showSearch ? (
-              <IoIosSearch
-                size={25}
-                className="text-[##ff4d2d] font-medium block md:hidden"
-                onClick={() => setShowShearch(true)}
-              />
-            ) : (
-              <RxCross2
-                size={25}
-                className="text-[##ff4d2d] font-medium block md:hidden"
-                onClick={() => setShowShearch(false)}
-              />
-            )}
+            {userData.role == "user" &&
+              (!showSearch ? (
+                <IoIosSearch
+                  size={25}
+                  className="text-[##ff4d2d] font-medium block md:hidden"
+                  onClick={() => setShowShearch(true)}
+                />
+              ) : (
+                <RxCross2
+                  size={25}
+                  className="text-[##ff4d2d] font-medium block md:hidden"
+                  onClick={() => setShowShearch(false)}
+                />
+              ))}
 
-            <div className="relative">
-              <IoCartOutline size={25} className="text-[#ff4d2d]" />
-              <span className="absolute bottom-[15px] left-[19px]">0</span>
-            </div>
+            {userData.role == "user" && (
+              <div className="relative">
+                <IoCartOutline size={25} className="text-[#ff4d2d]" />
+                <span className="absolute bottom-[15px] left-[19px]">0</span>
+              </div>
+            )}
             <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px] hidden md:block">
               My Order
             </div>
@@ -104,7 +113,7 @@ export default function NavBar() {
           )}
         </div>
       </div>
-      {showSearch && (
+      {showSearch && userData.role == "user" && (
         <div className="flex justify-center md:hidden">
           <div className="w-[80%]  bg-[#fff9f6]  mx-5 px-3 py-2 shadow-xl rounded flex ">
             {/* location img , name , search */}
