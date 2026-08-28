@@ -32,50 +32,57 @@ export default function NavBar() {
       <div className=" w-full h-25 bg-[#fff9f6] flex items-center">
         <div className="w-[100%] flex items-center justify-between md:justify-around px-5 gap-2 ">
           {/* logo Name */}
-          <h1 className="text-[##ff4d2d] font-bold text-2xl">Vingo</h1>
+          <h1 className="text-[##ff4d2d] font-bold text-2xl">Swifty</h1>
 
           {/* main nav items */}
+          {userData.user.role == "user" && (
+            <div className="w-[40%] bg-[#fff9f6]   px-2 py-5 shadow-xl rounded md:flex hidden md:block">
+              {/* location img , name , search */}
 
-          <div className="w-[40%] bg-[#fff9f6]   px-2 py-5 shadow-xl rounded md:flex hidden md:block">
-            {/* location img , name , search */}
+              <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
+                {/* location */}
+                <FaLocationDot size={25} className="text-[##ff4d2d] " />
+                {/* city name */}
+                <div className="text-gray-500 w-15 truncate">{city}</div>
+              </div>
 
-            <div className="flex items-center justify-between  gap-2.5 px-4 border-r-[2px] border-gray-400 text-[18px]">
-              {/* location */}
-              <FaLocationDot size={25} className="text-[##ff4d2d] " />
-              {/* city name */}
-              <div className="text-gray-500 w-15 truncate">{city}</div>
+              <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
+                <IoIosSearch
+                  size={25}
+                  className="text-[##ff4d2d] font-medium"
+                />
+                <input
+                  type="text"
+                  placeholder="Search delicious food..."
+                  className="w-[100%] text-gray-600 font-semibold outline-0"
+                />
+              </div>
             </div>
-
-            <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
-              <IoIosSearch size={25} className="text-[##ff4d2d] font-medium" />
-              <input
-                type="text"
-                placeholder="Search delicious food..."
-                className="w-[100%] text-gray-600 font-semibold outline-0"
-              />
-            </div>
-          </div>
+          )}
 
           {/* profile , cart */}
 
           <div className="flex items-center justify-center md:gap-5 gap-1.5 relative">
-            {!showSearch ? (
-              <IoIosSearch
-                size={25}
-                className="text-[##ff4d2d] font-medium block md:hidden"
-                onClick={() => setShowShearch(true)}
-              />
-            ) : (
-              <RxCross2
-                size={25}
-                className="text-[##ff4d2d] font-medium block md:hidden"
-                onClick={() => setShowShearch(false)}
-              />
+            {userData.user.role == "user" &&
+              (!showSearch ? (
+                <IoIosSearch
+                  size={25}
+                  className="text-[##ff4d2d] font-medium block md:hidden"
+                  onClick={() => setShowShearch(true)}
+                />
+              ) : (
+                <RxCross2
+                  size={25}
+                  className="text-[##ff4d2d] font-medium block md:hidden"
+                  onClick={() => setShowShearch(false)}
+                />
+              ))}
+            {userData.user.role == "user" && (
+              <div className="relative">
+                <IoCartOutline size={25} className="text-[#ff4d2d]" />
+                <span className="absolute bottom-[15px] left-[19px]">0</span>
+              </div>
             )}
-            <div className="relative">
-              <IoCartOutline size={25} className="text-[#ff4d2d]" />
-              <span className="absolute bottom-[15px] left-[19px]">0</span>
-            </div>
             <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px] hidden md:block">
               My Order
             </div>
