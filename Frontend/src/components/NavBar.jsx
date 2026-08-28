@@ -8,7 +8,7 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import { linkWithCredential } from "firebase/auth";
 import { setUserData } from "../redux/userSlice";
-
+import { FaPlus } from "react-icons/fa6";
 export default function NavBar() {
   const [showPopUp, setShowPopUp] = useState(false);
   const [showSearch, setShowShearch] = useState(false);
@@ -47,10 +47,7 @@ export default function NavBar() {
               </div>
 
               <div className="flex px-4 gap-3 w-[100%] cursor-pointer">
-                <IoIosSearch
-                  size={25}
-                  className="text-[##ff4d2d] font-medium"
-                />
+                <IoIosSearch size={25} className="text-[#ff4d2d] font-medium" />
                 <input
                   type="text"
                   placeholder="Search delicious food..."
@@ -59,7 +56,18 @@ export default function NavBar() {
               </div>
             </div>
           )}
+          {userData.user.role == "owner" && (
+            <>
+              <button className=" hidden md:flex items-center gap-1 p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] rounded-full cursor-pointer">
+                <FaPlus size={20} />
+                <span>Add Food Item</span>
+              </button>
 
+              <button className=" md:hidden flex w-[100px] items-center   p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] justify-center rounded-full cursor-pointer">
+                <FaPlus size={20} />
+              </button>
+            </>
+          )}
           {/* profile , cart */}
 
           <div className="flex items-center justify-center md:gap-5 gap-1.5 relative">
