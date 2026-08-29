@@ -9,6 +9,7 @@ import { serverUrl } from "../App";
 import { linkWithCredential } from "firebase/auth";
 import { setUserData } from "../redux/userSlice";
 import { FaPlus } from "react-icons/fa6";
+import { HiMiniDocumentCurrencyDollar } from "react-icons/hi2";
 export default function NavBar() {
   const [showPopUp, setShowPopUp] = useState(false);
   const [showSearch, setShowShearch] = useState(false);
@@ -66,6 +67,20 @@ export default function NavBar() {
               <button className=" md:hidden flex w-[100px] items-center   p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] justify-center rounded-full cursor-pointer">
                 <FaPlus size={20} />
               </button>
+              <div className="hidden md:flex items-center gap-2 px-3 font-medium py-2 bg-[#ff4d2d]/10 text-[#ff4d2d] rounded-full relative">
+                <HiMiniDocumentCurrencyDollar size={20} />
+                <span>Pending Order</span>
+                <span className="right-0 -top-5 absolute text-xs bg-[#ff4d2d]  text-white rounded-full w-5 h-5 flex items-center justify-center">
+                  0
+                </span>
+              </div>
+
+              <div className="md:hidden flex items-center gap-2 px-3 font-medium py-2 bg-[#ff4d2d]/10 text-[#ff4d2d] rounded-full relative">
+                <HiMiniDocumentCurrencyDollar size={20} />
+                <span className="right-0 -top-5 absolute text-xs bg-[#ff4d2d]  text-white rounded-full w-5 h-5 flex items-center justify-center">
+                  0
+                </span>
+              </div>
             </>
           )}
           {/* profile , cart */}
@@ -91,9 +106,12 @@ export default function NavBar() {
                 <span className="absolute bottom-[15px] left-[19px]">0</span>
               </div>
             )}
-            <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px] hidden md:block">
-              My Order
-            </div>
+
+            {userData.user.role == "user" && (
+              <div className="bg-[#f5432438] px-1 py-1 rounded font-semibold text-[14px] hidden md:block">
+                My Order
+              </div>
+            )}
             <div
               className="text-white bg-[#ff4d2d] w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center text-[18px] cursor-pointer"
               onClick={() => setShowPopUp((pre) => !pre)}
