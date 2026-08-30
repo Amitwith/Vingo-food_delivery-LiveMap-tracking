@@ -1,6 +1,9 @@
 const express = require("express");
 const { isAuth } = require("../middelwares/isAuth");
-const { createShopAndEdit } = require("../controllers/shop.controller");
+const {
+  createShopAndEdit,
+  GetShop,
+} = require("../controllers/shop.controller");
 const upload = require("../middelwares/multer");
 
 const shopRouter = express.Router();
@@ -11,5 +14,6 @@ shopRouter.post(
   upload.single("image"),
   createShopAndEdit,
 );
+shopRouter.get("/get-shop", isAuth, GetShop);
 
 module.exports = shopRouter;

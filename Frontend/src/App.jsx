@@ -7,12 +7,14 @@ import useGetUser from "./hooks/useGetUser";
 import { useSelector } from "react-redux";
 import Home from "./pages/Home";
 import useGetCity from "./hooks/useGetCity";
+import useGetMyShop from "./hooks/useGetMyShop";
 
 export const serverUrl = "http://localhost:3000";
 
 function App() {
   useGetUser();
   useGetCity();
+  useGetMyShop();
   const userData = useSelector((state) => state.user.userData);
 
   return (

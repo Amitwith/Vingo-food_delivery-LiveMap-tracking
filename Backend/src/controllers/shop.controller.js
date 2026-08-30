@@ -38,4 +38,19 @@ const createShopAndEdit = async (req, res) => {
   }
 };
 
-module.exports = { createShopAndEdit };
+const GetShop = async (req, res) => {
+  try {
+    const shop = await Shop.findOne({ owner: req.userId }).populate(
+      "owner item",
+    );
+    if (!shop) {
+      return null;
+    }
+
+    return res.status(200).json(shop);
+  } catch (error) {
+    return res.status(500).json({ mesage: `Get Shop error : ${error}` });
+  }
+};
+
+module.exports = { createShopAndEdit, GetShop };
