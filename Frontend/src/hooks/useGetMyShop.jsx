@@ -14,7 +14,7 @@ function useGetMyShop() {
         const result = await axios.get(`${serverUrl}/api/shop/get-shop`, {
           withCredentials: true,
         });
-        dispatch(setUserData(result.data));
+        dispatch(setShopData(result.data));
         fetchMyShop();
       } catch (error) {
         console.log(error);

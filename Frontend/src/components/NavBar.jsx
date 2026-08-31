@@ -8,6 +8,7 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import { linkWithCredential } from "firebase/auth";
 import { setUserData } from "../redux/userSlice";
+import { setShopData } from "../redux/ownerSlice";
 import { FaPlus } from "react-icons/fa6";
 import { HiMiniDocumentCurrencyDollar } from "react-icons/hi2";
 export default function NavBar() {
@@ -17,6 +18,8 @@ export default function NavBar() {
 
   const userData = useSelector((state) => state.user.userData);
   const city = useSelector((state) => state.user.city);
+  const shopData = useSelector((state) => state.owner.shopData);
+  console.log(shopData);
   const handelLogOut = async () => {
     try {
       const result = await axios.post(`${serverUrl}/api/auth/logout`, {
@@ -57,16 +60,20 @@ export default function NavBar() {
               </div>
             </div>
           )}
+
           {userData.user.role == "owner" && (
             <>
-              <button className=" hidden md:flex items-center gap-1 p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] rounded-full cursor-pointer">
-                <FaPlus size={20} />
-                <span>Add Food Item</span>
-              </button>
-
-              <button className=" md:hidden flex w-[100px] items-center   p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] justify-center rounded-full cursor-pointer">
-                <FaPlus size={20} />
-              </button>
+              {shopData && (
+                <>
+                  <button className=" hidden md:flex items-center gap-1 p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] rounded-full cursor-pointer">
+                    <FaPlus size={20} />
+                    <span>Add Food Item</span>
+                  </button>
+                  <button className=" md:hidden flex w-[100px] items-center   p-2 bg-[#ff4d2d]/10 text-[#ff4d2d] justify-center rounded-full cursor-pointer">
+                    <FaPlus size={20} />
+                  </button>
+                </>
+              )}
               <div className="hidden md:flex items-center gap-2 px-3 font-medium py-2 bg-[#ff4d2d]/10 text-[#ff4d2d] rounded-full relative">
                 <HiMiniDocumentCurrencyDollar size={20} />
                 <span>Pending Order</span>
