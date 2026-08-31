@@ -3,8 +3,10 @@ import NavBar from "./NavBar";
 import { setShopData } from "../redux/ownerSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { FaUtensils } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 export default function OwnerDeshbord() {
   const shopData = useSelector((state) => state.owner.shopData);
+  const navigate = useNavigate();
   return (
     <div className="text-red-500">
       <NavBar />
@@ -24,7 +26,10 @@ export default function OwnerDeshbord() {
               customers everyday
             </p>
 
-            <button className=" bg-[#ff4d2d] text-white px-5 sm:px-5 py-2 rounded-full font-medium shadow-md hover:bg-orange-600  transition-colors duration-200 cursor-pointer">
+            <button
+              className=" bg-[#ff4d2d] text-white px-5 sm:px-5 py-2 rounded-full font-medium shadow-md hover:bg-orange-600  transition-colors duration-200 cursor-pointer"
+              onClick={() => navigate("/create-edit-shop")}
+            >
               Get Started
             </button>
           </div>
