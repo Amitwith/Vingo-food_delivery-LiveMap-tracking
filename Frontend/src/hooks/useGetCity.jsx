@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { serverUrl } from "../App";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
-import { setCity, setUserData } from "../redux/userSlice";
+import { setAddress, setCity, setState, setUserData } from "../redux/userSlice";
 
 function useGetCity() {
   const dispatch = useDispatch();
@@ -16,6 +16,8 @@ function useGetCity() {
       );
 
       dispatch(setCity(result.data.results[0].county));
+      dispatch(setState(result.data.results[0].state));
+      dispatch(setAddress(result.data.results[0].address_line2));
     });
   }, [setUserData]);
 }
